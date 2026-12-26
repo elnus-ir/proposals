@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111118"><title>Elnus | پیشنهاد مالی استقرار On-Premise Starter</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#FAFAF8;--surface:#fff;--surface2:#F5F5F2;--text:#202124;--muted:#65656F;--subtle:#92929B;--border:#E7E5E4;--accent:#E86A5B;--soft:#FFF0ED;--deep:#27264A;--purple:#5B5CE2;--psoft:#F5F4FF;--amber:#A66A17;--amber-soft:#FFF5E5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/2 'Vazirmatn',Tahoma,sans-serif}
+main{max-width:1050px;margin:auto;padding:30px 26px 65px}.hero{background:linear-gradient(130deg,#27264A,#393879);color:#fff;padding:36px;border-radius:20px}.eyebrow{color:#FFB8AF;font-size:12px;font-weight:700}h1{font-size:28px;line-height:1.6;margin:8px 0}.hero p{color:#eee;margin:5px 0}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tag{border:1px solid #ffffff55;border-radius:30px;padding:3px 12px;font-size:11px}
+section{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:17px}h2{font-size:18px;color:var(--deep);margin:0 0 10px}p{margin:6px 0}.muted,.note{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}th{background:var(--psoft);color:var(--deep)}td,th{border:1px solid var(--border);padding:9px;text-align:right;vertical-align:top}.amount{white-space:nowrap;min-width:125px}.blank{color:#999}.callout{background:var(--amber-soft);border:1px solid #F0D8AD;padding:13px 15px;border-radius:12px;margin:12px 0}.total{background:#27264A;color:#fff;border-radius:13px;padding:17px;margin-top:12px}.total strong{font-size:20px}.line{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff44;padding:5px 0}.line:last-child{border:0}.signature{display:grid;grid-template-columns:1fr 1fr;gap:22px}.signbox{border:1px dashed #bbb;border-radius:12px;min-height:110px;padding:12px}.btn{display:inline-block;background:var(--accent);color:white;padding:9px 18px;border-radius:9px;text-decoration:none;border:0;font:inherit;cursor:pointer;margin-bottom:12px}
+@media(max-width:700px){main{padding:12px}.hero{padding:24px}section{padding:16px;overflow-x:auto}.signature{grid-template-columns:1fr}table{min-width:700px}}
+@media print{body{background:#fff}.no-print{display:none}main{max-width:none;padding:0}.hero{border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid;box-shadow:none;margin-top:9px}.total{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+
+ :root{--proposal-sidebar:278px}
+ html{scroll-behavior:smooth;scroll-padding-top:90px}
+ body{background:#111118!important;color:#f5f5f7!important;font-family:"Vazirmatn",Tahoma,sans-serif!important}
+ .proposal-sidebar{position:fixed;inset:0 0 0 auto;width:var(--proposal-sidebar);height:100vh;overflow:auto;z-index:100;background:#15151e;border-left:1px solid #30303e;padding:22px 17px;display:flex;flex-direction:column;color:#f5f5f7;font-size:12px}
+ .proposal-brand{display:flex;align-items:center;gap:11px;padding:4px 5px 20px;border-bottom:1px solid #30303e;color:#fff;text-decoration:none}
+ .brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(140deg,#ff7566,#d94f68);display:grid;place-items:center;font-size:21px;font-weight:900}
+ .proposal-brand b{display:block;font-size:14px;letter-spacing:.5px}.proposal-brand small{display:block;color:#a5a5b5;font-size:9px}
+ .sidebar-label{color:#858596;font-size:10px;font-weight:800;margin:20px 8px 8px}
+ #proposal-toc{display:grid;gap:4px}#proposal-toc a{padding:8px 10px;border-radius:8px;color:#b9b9c7;text-decoration:none;font-size:11px;line-height:1.7}
+ #proposal-toc a:hover,#proposal-toc a.active{background:#29283b;color:#fff;box-shadow:inset -3px 0 #ff7566}
+ .sidebar-bottom{margin-top:auto;padding-top:20px;display:grid;gap:12px}.sidebar-bottom>a{color:#ff9b90;text-decoration:none;font-size:11px;font-weight:700}
+ .switch-doc{border-top:1px solid #30303e;padding-top:12px;display:grid;gap:8px}.switch-doc a{color:#b9b9c7;font-size:10px;text-decoration:none}
+ .proposal-topbar{position:sticky;top:0;z-index:90;margin-right:var(--proposal-sidebar);height:54px;background:#111118ed;backdrop-filter:blur(14px);border-bottom:1px solid #30303e;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#a5a5b5;font-size:10px}
+ .proposal-topbar b{color:#fff}.proposal-topbar small{font-size:10px}.proposal-topbar a{color:#ff9b90;text-decoration:none}
+ body>main,body>main.page{max-width:none!important;margin:0 var(--proposal-sidebar) 0 0!important;padding:25px clamp(16px,4vw,55px) 65px!important}
+ body>main .hero{border-radius:16px}
+ body>main h1{scroll-margin-top:85px}
+ body>main h2{scroll-margin-top:85px}
+ body>main section,body>main .section{scroll-margin-top:85px}
+ body>main table{max-width:100%}
+ @media(max-width:850px){:root{--proposal-sidebar:0px}.proposal-sidebar{transform:translateX(105%);transition:transform .2s}.proposal-sidebar.open{transform:translateX(0)}.proposal-topbar{margin-right:0;padding:0 16px}body>main,body>main.page{margin:0!important;padding:20px 15px 50px!important}.proposal-topbar:before{content:"☰";margin-left:10px;color:#ff9b90}.proposal-sidebar{width:280px}}
+ @media print{.proposal-sidebar,.proposal-topbar{display:none!important}body>main,body>main.page{margin:0!important;padding:0!important}body{background:#fff!important;color:#222!important}}
+ 
+.mobile-toc{display:none;background:#242333;color:#fff;border:1px solid #45445a;border-radius:8px;padding:5px 9px;font:10px Vazirmatn;cursor:pointer}@media(max-width:850px){.mobile-toc{display:block}.proposal-topbar{justify-content:flex-start;gap:10px}.proposal-topbar>a{margin-right:auto}}</style>
+<style id="elnus-unified-dark-theme">
+/* ELNUS unified proposal theme — overrides legacy light document styles */
+:root{
+ --bg:#111118;--surface:#1B1B25;--surface-2:#222230;--text:#F5F5F7;
+ --muted:#A5A5B5;--border:#30303E;--accent:#FF7566;--accent-hover:#FF8A7D;
+ --purple:#5B5CE2;--deep:#27264A;--green:#57C7A5;--amber:#E9BD70;
+ color-scheme:dark;
+}
+html{background:var(--bg)!important;scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:"Vazirmatn",Tahoma,sans-serif!important}
+body>main,body>main.page{color:var(--text)!important}
+body>main section,body>main .section{
+ background:var(--surface)!important;color:var(--text)!important;
+ border:1px solid var(--border)!important;border-radius:15px!important;
+ box-shadow:0 8px 26px #00000018!important;
+}
+body>main .hero{
+ background:linear-gradient(125deg,#1B1B2A 0%,#27264A 58%,#302C50 100%)!important;
+ color:var(--text)!important;border:1px solid #393750!important;
+ box-shadow:0 14px 36px #00000025!important;
+}
+body>main .hero h1,body>main .hero h2,body>main .hero h3{color:#fff!important}
+body>main .hero p{color:#D2D1DF!important}
+body>main h1,body>main h2,body>main h3,body>main h4{
+ color:#F5F5F7!important
+}
+body>main p,body>main li,body>main label,body>main td{
+ color:#D0CFDA!important
+}
+body>main .muted,body>main small,body>main footer{color:var(--muted)!important}
+body>main a{color:var(--accent-hover)}
+body>main a:hover{color:#FFB0A7}
+body>main table{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+body>main th{background:#302F43!important;color:#fff!important;border-color:#414054!important}
+body>main td{background:#1B1B25!important;color:#D0CFDA!important;border-color:var(--border)!important}
+body>main tr:nth-child(even) td{background:#20202C!important}
+body>main .callout,body>main .info{
+ background:#222238!important;color:#DAD9E8!important;border-right:4px solid var(--purple)!important
+}
+body>main .warning{
+ background:#30291F!important;color:#F1DFBF!important;border-right:4px solid var(--amber)!important
+}
+body>main .success{
+ background:#1D2A2A!important;color:#D0EEE4!important;border-right:4px solid var(--green)!important
+}
+body>main .tag,body>main .badge{
+ background:#302D45!important;color:#E5E3FF!important;border:1px solid #514D70!important
+}
+body>main input,body>main select,body>main textarea{
+ background:#171720!important;color:var(--text)!important;border:1px solid #454456!important
+}
+body>main hr{border:0;border-top:1px solid var(--border)!important}
+body>main footer{border-color:var(--border)!important}
+@media(max-width:850px){
+ body>main section,body>main .section{border-radius:12px!important}
+}
+@media print{
+ html,body{background:#fff!important;color:#222!important}
+ body>main section,body>main .section{background:#fff!important;color:#222!important;box-shadow:none!important;border-color:#ddd!important}
+ body>main h1,body>main h2,body>main h3,body>main p,body>main li,body>main td{color:#222!important}
+}
+</style>
+<style id="elnus-editorial-sidebar">
+/* Editorial documentation navigation — intentionally distinct from the ELNUS admin UI */
+.proposal-sidebar{background:#13131b!important;border-left:1px solid #292936!important;padding:30px 24px 24px!important;box-shadow:none!important}
+.proposal-brand{gap:0!important;align-items:flex-start!important;padding:2px 0 25px!important;border-bottom:1px solid #292936!important}
+.proposal-brand .brand-mark{display:none!important}
+.proposal-brand b{font-size:19px!important;letter-spacing:1.6px!important;font-weight:800!important;color:#f5f5f7!important}
+.proposal-brand small{font-size:10px!important;letter-spacing:0!important;color:#9292a3!important;margin-top:3px}
+.sidebar-label{font-size:10px!important;letter-spacing:.3px!important;color:#ff9a8f!important;font-weight:700!important;margin:26px 0 12px!important}
+#proposal-toc{display:block!important;border-right:1px solid #343441!important;margin-right:3px!important;padding-right:15px!important;gap:0!important}
+#proposal-toc a{position:relative!important;display:block!important;padding:7px 0!important;margin:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#a6a6b5!important;font-size:11px!important;line-height:1.85!important;transition:color .18s ease!important}
+#proposal-toc a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important}
+#proposal-toc a.active{color:#fff!important;background:transparent!important;box-shadow:none!important;font-weight:700!important}
+#proposal-toc a.active:before{content:"";position:absolute;right:-18px;top:15px;width:5px;height:5px;border-radius:50%;background:#ff7566;box-shadow:0 0 0 4px #ff75661c}
+.sidebar-bottom{margin-top:auto!important;padding-top:22px!important;gap:15px!important;border-top:1px solid #292936!important}
+.sidebar-bottom>a{font-size:11px!important;color:#ff9b90!important;font-weight:600!important}
+.switch-doc{border-top:0!important;padding-top:0!important;gap:9px!important}
+.switch-doc:before{content:"مطالعه اسناد مرتبط";display:block;color:#777789;font-size:9px;font-weight:700;margin-bottom:2px}
+.switch-doc a{display:block!important;color:#b9b9c7!important;font-size:10px!important;padding:2px 0!important}
+.switch-doc a:hover{color:#fff!important}
+@media(max-width:850px){
+ .proposal-sidebar{width:290px!important;padding:25px 22px 22px!important;background:#13131b!important;box-shadow:-18px 0 50px #0008!important}
+ .proposal-sidebar.open{transform:translateX(0)!important}
+}
+</style>
+</head><body><aside class="proposal-sidebar"><a class="proposal-brand" href="../index.html"><span><b>ELNUS</b><small>إلنوس | کتابخانه پیشنهادهای سازمانی</small></span></a><div class="sidebar-label">فهرست این سند</div><nav id="proposal-toc" aria-label="فهرست مطالب سند"></nav><div class="sidebar-bottom"><a href="../index.html">← بازگشت به معرفی محصول</a><div class="switch-doc"><a href="starter-technical.html">پروپوزال فنی</a><a href="starter-commercial.html">پروپوزال تجاری</a></div></div></aside><div class="proposal-topbar"><span>API Gateway Builder <b>/ Starter</b> <small>/ پروپوزال تجاری</small></span><a href="../index.html">صفحه معرفی محصول ↗</a></div><main>
+<div class="no-print"><button class="btn" onclick="window.print()">چاپ / ذخیره PDF</button></div>
+<header class="hero"><div class="eyebrow">ELNUS · COMMERCIAL PROPOSAL</div><h1>پیشنهاد مالی استقرار On-Premise پلتفرم Elnus</h1><p>بسته API Gateway Starter</p><div class="meta"><span class="tag">نسخه پیشنهادی برای بررسی</span><span class="tag">مبالغ نیازمند تکمیل</span></div></header>
+<div class="callout technical-reference">
+<strong>مطالعه دامنه فنی و قابلیت‌ها</strong>
+<p>برای مشاهده جزئیات ۱۲ ماژول محصول، قابلیت‌های موجود در بسته Starter، موارد خارج از دامنه پایه و تفاوت آن با سایر بسته‌ها، پروپوزال فنی و کاتالوگ جامع را نیز بررسی کنید.</p>
+<a href="starter-technical.html">مشاهده پروپوزال فنی بسته Starter</a>
+&nbsp; | &nbsp;
+<a href="catalog.html">مشاهده کاتالوگ و ماتریس مقایسه چهار بسته</a>
+</div>
+
+<section><h2>۱. مشخصات پیشنهاد</h2>
+<table><tbody>
+<tr><td>ارائه‌دهنده</td><td>Elnus</td><td>شماره پیشنهاد</td><td>—</td></tr>
+<tr><td>مخاطب</td><td>نام شرکت / شخصیت حقوقی مشتری</td><td>تاریخ</td><td>—</td></tr>
+<tr><td>موضوع</td><td colspan="3">لایسنس، استقرار و راه‌اندازی On-Premise نسخه API Gateway Starter</td></tr>
+<tr><td>مدت اعتبار پیشنهاد</td><td>—</td><td>واحد پول</td><td>تومان</td></tr>
+</tbody></table>
+<p class="muted">این سند قالب پیشنهاد مالی است. مبلغ‌ها، مقادیر، مدت اعتبار، زمان‌بندی و شرایط پرداخت پس از تثبیت پیوست فنی تکمیل می‌شوند.</p></section>
+
+<section><h2>۲. مبنای دامنه تجاری</h2>
+<ul><li>یک نصب On-Premise برای شخصیت حقوقی درخواست‌کننده و دامنه استفاده مشخص‌شده در قرارداد.</li><li>لایسنس API Gateway Starter همراه با Enterprise Foundation برای همان نصب/دامنه مجاز.</li><li>دسترسی به BFF و Third-party Profile؛ پیکربندی و یکپارچه‌سازی سناریوهای اولیه بر اساس Scope فنی مصوب.</li><li>Runtime، ظرفیت، تعداد محیط‌ها و توپولوژی استقرار بر اساس مقادیر مندرج در پیوست فنی و ردیف‌های مالی این پیشنهاد.</li><li>استفاده سایر شرکت‌های هلدینگ، نصب‌های مستقل، HA، DR، Air-gapped و ماژول‌های خارج از Starter، جزو این پیشنهاد نیست مگر آنکه صریحاً در جدول مالی درج شود.</li></ul>
+<div class="callout"><b>توجه:</b> این پیشنهاد شامل تأمین سرور، سیستم‌عامل، پایگاه‌داده، شبکه، گواهی‌ها و سرویس‌های ثالث نیست؛ مگر آنکه در ردیف مستقل و با توافق طرفین درج شود.</div></section>
+
+<section><h2>۳. اقلام مالی پیشنهادی</h2>
+<table><thead><tr><th>ردیف</th><th>شرح</th><th>واحد</th><th>تعداد</th><th>قیمت واحد (تومان)</th><th>مبلغ کل (تومان)</th></tr></thead><tbody>
+<tr><td>۱</td><td><b>لایسنس API Gateway Starter</b><br><span class="muted">شامل Enterprise Foundation و BFF / Third-party Profile در دامنه توافق‌شده</span></td><td>دوره لایسنس: —</td><td class="blank">—</td><td class="amount blank">—</td><td class="amount blank">—</td></tr>
+<tr><td>۲</td><td><b>Installation & Setup</b><br><span class="muted">نصب و پیکربندی در توپولوژی و محیط‌های مصوب</span></td><td>پروژه</td><td class="blank">—</td><td class="amount blank">—</td><td class="amount blank">—</td></tr>
+<tr><td>۳</td><td><b>Runtime Capacity</b><br><span class="muted">ظرفیت اجرایی توافق‌شده برای محیط Production</span></td><td>دوره ظرفیت: —</td><td class="blank">—</td><td class="amount blank">—</td><td class="amount blank">—</td></tr>
+<tr><td>۴</td><td><b>محیط غیرعملیاتی (در صورت نیاز)</b><br><span class="muted">Development / Test / Staging و Runtime مربوطه</span></td><td>محیط</td><td class="blank">—</td><td class="amount blank">—</td><td class="amount blank">—</td></tr>
+<tr><td>۵</td><td><b>پشتیبانی و نگهداری</b><br><span class="muted">بر اساس سطح و ساعات پوشش توافق‌شده</span></td><td>سال</td><td class="blank">—</td><td class="amount blank">—</td><td class="amount blank">—</td></tr>
+<tr><td>۶</td><td><b>Integration / Professional Services</b><br><span class="muted">اتصال به سامانه‌های مقصد، IAM/SSO/OTP یا توسعه مورد توافق</span></td><td>نفر-روز / پروژه</td><td class="blank">—</td><td class="amount blank">—</td><td class="amount blank">—</td></tr>
+<tr><td>۷</td><td><b>آموزش و انتقال دانش</b><br><span class="muted">جلسات و گروه‌های آموزشی توافق‌شده</span></td><td>بسته</td><td class="blank">—</td><td class="amount blank">—</td><td class="amount blank">—</td></tr>
+<tr><td>۸</td><td><b>سایر اقلام توافق‌شده</b><br><span class="muted">فقط در صورت درج دامنه و خروجی مشخص</span></td><td>—</td><td class="blank">—</td><td class="amount blank">—</td><td class="amount blank">—</td></tr>
+</tbody></table>
+<div class="total"><div class="line"><span>جمع کل قبل از مالیات</span><strong>— تومان</strong></div><div class="line"><span>مالیات و عوارض قانونی (در صورت شمول)</span><strong>— تومان</strong></div><div class="line"><span>مبلغ نهایی قابل پرداخت</span><strong>— تومان</strong></div></div>
+<p class="note">مقادیر خالی عمداً تا زمان نهایی‌شدن دامنه فنی و مدل قیمت‌گذاری تکمیل نشده‌اند.</p></section>
+
+<section><h2>۴. اقلام خارج از پیشنهاد پایه / قابل سفارش جداگانه</h2>
+<table><thead><tr><th>قلم</th><th>مبنای برآورد مستقل</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td>ارتقا به Professional برای استفاده از Merchant Management و API Product Management &amp; Catalog</td><td>نیاز به بسته‌بندی و دامنه تجاری Professional</td><td>قابل بررسی در مسیر ارتقا؛ خارج از اقلام اختیاری Starter</td></tr>
+<tr><td>Webhook Management</td><td>مدیریت Subscription، Retry، چرخه عمر و پایش</td><td>اختیاری</td></tr>
+<tr><td>Advanced Security / Traffic / Analytics</td><td>قابلیت‌ها و سیاست‌های موردنیاز</td><td>اختیاری</td></tr>
+<tr><td>HA / Cluster / Disaster Recovery</td><td>توپولوژی، تعداد گره‌ها، RPO/RTO و آزمون‌ها</td><td>اختیاری</td></tr>
+<tr><td>Air-gapped Deployment</td><td>فرآیند نصب، انتقال بسته و به‌روزرسانی آفلاین</td><td>اختیاری</td></tr>
+<tr><td>شرکت‌های تابعه و نصب‌های مستقل</td><td>تعداد شرکت‌ها، مرز داده و دسترسی، نصب و Runtime</td><td>خارج از دامنه فعلی</td></tr>
+</tbody></table></section>
+
+<section><h2>۵. شرایط تجاری و پرداخت</h2>
+<table><tbody>
+<tr><td>مدت اعتبار پیشنهاد</td><td>— روز از تاریخ صدور</td></tr>
+<tr><td>مدت لایسنس</td><td>—</td></tr>
+<tr><td>شرایط تمدید لایسنس و پشتیبانی</td><td>—</td></tr>
+<tr><td>زمان‌بندی پرداخت</td><td>—</td></tr>
+<tr><td>زمان شروع و مدت اجرا</td><td>پس از قرارداد، دریافت پیش‌نیازها و تأیید برنامه اجرایی تعیین می‌شود.</td></tr>
+<tr><td>مالیات و عوارض</td><td>بر اساس قوانین و مقررات لازم‌الاجرا محاسبه خواهد شد.</td></tr>
+<tr><td>تغییر دامنه</td><td>هرگونه تغییر در تعداد API/Endpoint، Integration، محیط، ظرفیت یا توپولوژی از طریق توافق و برآورد جداگانه انجام می‌شود.</td></tr>
+</tbody></table>
+<p class="muted">سطح پشتیبانی، زمان پاسخ‌گویی، پنجره نگهداری، شرایط به‌روزرسانی و تعهدات دسترس‌پذیری در پیوست پشتیبانی/قرارداد مشخص خواهند شد. این پیشنهاد به‌تنهایی SLA یا گواهی انطباق خاصی ایجاد نمی‌کند.</p></section>
+
+<section class="callout" style="margin:22px 0;padding:16px;border-right:4px solid #5b5ce2;background:#f5f4ff;color:#27264a;border-radius:8px"><h2 style="margin:0 0 8px;font-size:16px">عامل هوشمند ELNUS — وضعیت توسعه</h2><p style="margin:0;font-size:13px">ماژول ELNUS AI Agent &amp; Intelligent Operations به‌عنوان قابلیت مشترک محصول در هر چهار بسته Starter، Basic، Professional و Enterprise پیش‌بینی شده است و در حال توسعه قرار دارد. قابلیت‌های اجرایی آن پس از تکمیل و انتشار رسمی، به‌تدریج در پنل‌های مرتبط فعال خواهند شد. در وضعیت فعلی، این معرفی به‌تنهایی به معنی آماده‌بودن، تحویل عملیاتی یا تعهد به تاریخ مشخص نیست و زمان‌بندی و دامنه قابل بهره‌برداری باید در برنامه تحویل نهایی تعیین شود.</p></section>
+<section><h2>۶. تأیید پیشنهاد</h2>
+<div class="signature"><div class="signbox"><b>نماینده مجاز مشتری</b><p>نام و سمت:</p><p>امضا و مهر:</p><p>تاریخ:</p></div><div class="signbox"><b>نماینده مجاز Elnus</b><p>نام و سمت:</p><p>امضا و مهر:</p><p>تاریخ:</p></div></div></section>
+<footer style="text-align:center;color:#92929B;font-size:11px;margin-top:20px">Elnus · Digital Services Platform · elnus.ir</footer>
+</main><script>
+ (function(){
+ const sidebar=document.querySelector('.proposal-sidebar');
+ const headings=[...document.querySelectorAll('body>main h2,body>main h1:not(.hero h1)')];
+ const toc=document.getElementById('proposal-toc');
+ headings.forEach((h,i)=>{if(!h.id)h.id='section-'+(i+1);const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent.trim();toc.appendChild(a);});
+ const links=[...toc.querySelectorAll('a')];
+ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}),{rootMargin:'-20% 0px -70% 0px'});
+ headings.forEach(h=>obs.observe(h));
+ const menu=document.createElement('button');menu.className='mobile-toc';menu.textContent='☰ فهرست';menu.type='button';document.querySelector('.proposal-topbar').prepend(menu);
+ menu.addEventListener('click',()=>sidebar.classList.toggle('open'));
+ document.addEventListener('click',e=>{if(!sidebar.contains(e.target)&&!menu.contains(e.target))sidebar.classList.remove('open')});
+ })();
+ </script></body></html>
