@@ -66,6 +66,20 @@
 #detailed-matrices h3{margin:25px 0 9px;font-size:14px;color:#fff}
 #detailed-matrices .table-wrap{margin-bottom:18px}
 @media(max-width:760px){#modules .grid{grid-template-columns:1fr}}
+
+/* Mobile overflow and navigation refinements */
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  .layout,.main,.content,.section{min-width:0;max-width:100%}
+  .main{width:100%;overflow-x:clip}
+  .content{width:100%}
+  .table-wrap{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}
+  .table-wrap table{width:100%;min-width:760px}
+  .grid,.steps,.package-grid,.doc-list{min-width:0}
+  .sidebar{width:min(285px,calc(100vw - 48px))!important;max-width:calc(100vw - 48px);z-index:60;overflow-y:auto;overscroll-behavior:contain}
+  .sidebar.open{transform:translateX(0)!important}
+  .overlay.show{z-index:55}
+}
 </style>
 <style id="elnus-editorial-sidebar">
 /* Editorial product navigation — intentionally distinct from the ELNUS admin UI */
@@ -109,7 +123,7 @@
 </aside>
 <div class="overlay" id="overlay"></div>
 <div class="main">
- <div class="topbar"><div class="crumb">پیشنهادهای سازمانی <span> / </span> <b>API Gateway Builder</b></div><div class="top-actions"><span class="top-tag">نسخه معرفی اولیه</span><button class="menu-btn" id="menuBtn" aria-label="باز کردن فهرست">☰ فهرست</button></div></div>
+ <div class="topbar"><div class="crumb">پیشنهادهای سازمانی <span> / </span> <b>API Gateway Builder</b></div><div class="top-actions"><span class="top-tag">نسخه معرفی اولیه</span><button class="menu-btn" id="menuBtn" aria-label="باز کردن فهرست" aria-controls="sidebar" aria-expanded="false">☰ فهرست</button></div></div>
  <header class="hero" id="overview"><div class="hero-inner">
   <div class="eyebrow">معرفی محصول و چارچوب همکاری سازمانی</div>
   <h1>مدیریت، انتشار و حاکمیت APIها<br><span>در یک بستر یکپارچه و توسعه‌پذیر</span></h1>
@@ -182,7 +196,7 @@
 <h2 id="package-overview">۵. بسته‌بندی ماژولار</h2>
 <p>قابلیت‌های Elnus در قالب بسته‌های Starter، Basic، Professional و Enterprise و همچنین ماژول‌های مستقل قابل افزودن ارائه می‌شوند. این بسته‌ها مسیرهای پیشنهادی برای انتخاب دامنه راهکار هستند؛ سازمان می‌تواند متناسب با نیاز و معماری هدف خود هر سطحی را مستقیماً انتخاب کند و الزامی به طی‌کردن مرحله‌ای بسته‌ها ندارد. Starter مسیر ورود با دامنه اولیه و مشخص است؛ Basic برای بهره‌برداری استاندارد، Professional برای نیازهای پیشرفته و Enterprise برای دامنه کامل‌تر سازمانی پیشنهاد می‌شود.</p>
 
-<table>
+<div class="table-wrap"><table>
 <tr><th>ماژول</th><th>Starter</th><th>Basic</th><th>Professional</th><th>Enterprise</th></tr>
 <tr><td>API Lifecycle Management</td><td>پایه</td><td>کامل</td><td>کامل</td><td>کامل</td></tr>
 <tr><td>Endpoint Designer</td><td>Database Object و Query Builder</td><td>موارد Starter به‌علاوه External REST API</td><td>تمام روش‌ها؛ شامل Workflow و Custom Handler</td><td>تمام روش‌های Professional به‌علاوه قابلیت‌های توسعه و سفارشی‌سازی سازمانی</td></tr>
@@ -198,7 +212,7 @@
 <tr><td>Monetization & Billing</td><td>—</td><td>—</td><td>استاندارد</td><td>پیشرفته و قابل توسعه</td></tr>
 <tr><td>API Product Management &amp; Catalog</td><td>—</td><td>—</td><td>کامل</td><td>کامل و پیشرفته</td></tr>
 <tr><td>ELNUS AI Agent &amp; Intelligent Operations</td><td>در حال توسعه</td><td>در حال توسعه</td><td>در حال توسعه</td><td>در حال توسعه</td></tr>
-</table>
+</table></div>
 
 <p class="muted">Starter برای بهره‌برداری عملیاتی در دامنه محدود و مشخص طراحی شده است. در Endpoint Designer، Starter از Database Object و Query Builder پشتیبانی می‌کند؛ Basic علاوه بر آن External REST API را ارائه می‌دهد؛ و Workflow و Custom Handler از Professional فعال می‌شوند. Starter و Basic هر دو امکان ارائه API و کنترل دسترسی را دارند، اما قابلیت تعرفه‌گذاری و درآمدزایی از API از Professional آغاز می‌شود. این بسته‌ها محدودیت تعداد درخواست API در لایسنس محصول ایجاد نمی‌کنند. دامنه دقیق قابلیت‌ها، ظرفیت Runtime، تعداد و نوع محیط‌ها، توپولوژی استقرار، سطح پشتیبانی و امکان فعال‌سازی مستقل ماژول‌ها در پیشنهاد فنی و تجاری هر سازمان مشخص می‌شود. Enterprise شامل قابلیت‌های سطوح پایین‌تر است و می‌تواند از ابتدای همکاری انتخاب شود.</p>
 <p class="muted">Webhook Profile یک الگوی ارتباطی در API Profiles است؛ ماژول Webhook Management قابلیت‌های عملیاتی مانند مدیریت Subscription، Retry و چرخه عمر Webhook را پوشش می‌دهد. این دو مفهوم جایگزین یکدیگر نیستند.</p>
@@ -302,14 +316,14 @@
 <p>در بسته‌های <strong>Starter و Basic</strong>، APIهای منتشرشده مستقیماً از طریق Applicationهای تعریف‌شده در Workspace مصرف می‌شوند. هر Application هویت و Credential مستقل دارد و دسترسی آن به APIها با سیاست‌های امنیتی و دسترسی Gateway کنترل می‌شود. در این مدل، برای مصرف مستقیم API نیازی به ایجاد Merchant، درخواست Merchant Product Access یا Application Subscription وجود ندارد.</p>
 <p><strong>انتشار API Product (API Product Publication)</strong> مفهوم دیگری است: Provider چند API منتشرشده و نسخه‌های مشخص آن‌ها را در قالب یک محصول قابل عرضه تعریف می‌کند، محصول را نسخه‌بندی می‌کند و در کاتالوگ منتشر می‌سازد. این قابلیت بخشی از API Product Management &amp; Catalog است و از بسته Professional ارائه می‌شود.</p>
 <p><strong>اعطای دسترسی Merchant (Merchant Access Grant)</strong> پس از انتشار API Product انجام می‌شود. Provider به Merchant دسترسی محصول را اعطا می‌کند و محدوده APIهای مجاز را مشخص می‌سازد؛ سپس Merchant می‌تواند APIهای مجاز را به Applicationهای خود تخصیص دهد. این جریان به Merchant Management نیاز دارد و از Professional آغاز می‌شود.</p>
-<table><thead><tr><th>قابلیت / مدل مصرف</th><th>Starter</th><th>Basic</th><th>Professional</th><th>Enterprise</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>قابلیت / مدل مصرف</th><th>Starter</th><th>Basic</th><th>Professional</th><th>Enterprise</th></tr></thead><tbody>
 <tr><td>انتشار API در Gateway</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
 <tr><td>مصرف مستقیم API از طریق Applicationهای Workspace</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
 <tr><td>هویت و Credential مستقل برای Application</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
 <tr><td>تعریف و انتشار API Product در کاتالوگ</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
 <tr><td>مدیریت Merchant و اعطای Merchant Product Access</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
 <tr><td>تخصیص APIهای مجاز محصول به Applicationهای Merchant</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p class="muted">بنابراین، وجود قابلیت انتشار API در Starter و Basic به معنی وجود کاتالوگ API Product یا چرخه مدیریت Merchant نیست. این دو لایه تجاری و مدیریتی از Professional اضافه می‌شوند.</p>
 </section>
 </main>
@@ -319,9 +333,11 @@
 <button class="backtop" id="backtop" title="بازگشت به بالا">↑</button>
 <script>
 const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay'),menuBtn=document.getElementById('menuBtn');
-function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show')}
-menuBtn.addEventListener('click',()=>{sidebar.classList.add('open');overlay.classList.add('show')});
+function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show');document.body.style.overflow='';menuBtn.setAttribute('aria-expanded','false')}
+function openMenu(){sidebar.classList.add('open');overlay.classList.add('show');document.body.style.overflow='hidden';menuBtn.setAttribute('aria-expanded','true')}
+menuBtn.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());
 overlay.addEventListener('click',closeMenu);
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
 document.querySelectorAll('.side-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.side-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');closeMenu()}));
 const sections=[...document.querySelectorAll('main section[id]')];
 const links=[...document.querySelectorAll('.side-nav a')];
