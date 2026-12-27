@@ -99,6 +99,35 @@
 .side-note{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;color:#9292a3!important;font-size:10px!important;line-height:1.9!important}
 .side-note b{font-size:10px!important;color:#ff9a8f!important;font-weight:700!important;margin-bottom:6px!important}
 @media(max-width:760px){.sidebar{width:285px!important;padding:25px 22px 22px!important;background:#13131b!important;box-shadow:-18px 0 50px #0008!important}.sidebar.open{transform:translateX(0)!important}}
+
+/* Mobile navigation drawer: fully hidden until explicitly opened */
+@media(max-width:760px){
+  .sidebar{
+    right:0!important;
+    left:auto!important;
+    width:min(285px,calc(100vw - 32px))!important;
+    max-width:calc(100vw - 32px)!important;
+    height:100dvh;
+    transform:translate3d(calc(100% + 12px),0,0)!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transition:transform .25s ease,visibility .25s ease!important;
+    z-index:60!important;
+  }
+  .sidebar.open{
+    transform:translate3d(0,0,0)!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+  }
+  .overlay{display:none!important}
+  .overlay.show{
+    display:block!important;
+    position:fixed!important;
+    inset:0!important;
+    z-index:55!important;
+  }
+  .menu-btn{display:block!important;position:relative;z-index:65}
+}
 </style>
 </head>
 <body>
@@ -335,9 +364,11 @@
 const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay'),menuBtn=document.getElementById('menuBtn');
 function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show');document.body.style.overflow='';menuBtn.setAttribute('aria-expanded','false')}
 function openMenu(){sidebar.classList.add('open');overlay.classList.add('show');document.body.style.overflow='hidden';menuBtn.setAttribute('aria-expanded','true')}
+closeMenu();
 menuBtn.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());
 overlay.addEventListener('click',closeMenu);
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
+window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu()});
 document.querySelectorAll('.side-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.side-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');closeMenu()}));
 const sections=[...document.querySelectorAll('main section[id]')];
 const links=[...document.querySelectorAll('.side-nav a')];
